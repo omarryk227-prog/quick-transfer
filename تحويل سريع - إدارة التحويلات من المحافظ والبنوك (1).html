@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحويل سريع | المحافظ والبنوك في فلسطين</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        bgMain: '#0d0f14',
+                        cardDark: '#171a21',
+                        cardHover: '#20242e',
+                        borderDark: '#2a2f3c',
+                        callGreen: '#10b981',
+                        callGreenDark: '#059669',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0d0f14;
+            color: #f3f4f6;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .pb-safe {
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6rem);
+        }
+        .bottom-nav-safe {
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+        }
+        .tab-panel {
+            animation: fadeIn 0.2s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        /* Huge Android-style Call Button pulse */
+        .call-btn-shadow {
+            box-shadow: 0 10px 30px -5px rgba(16, 185, 129, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+        }
+        .call-btn-shadow:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 15px -3px rgba(16, 185, 129, 0.55);
+        }
+    </style>
+</head>
+<body class="bg-bgMain text-gray-100 min-h-screen flex flex-col items-center selection:bg-callGreen/30">
+
+    <!-- App Shell (Mobile-First centered container) -->
+    <div class="w-full max-w-md min-h-screen flex flex-col relative bg-bgMain">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-bgMain/90 backdrop-blur-md border-b border-borderDark/70 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-callGreen/15 border border-callGreen/35 flex items-center justify-center text-callGreen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold leading-tight text-white">تحويل سريع</h1>
+                    <p class="text-[11px] text-gray-400">أكواد USSD الحقيقية للمحافظ والبنوك</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-callGreen/10 border border-callGreen/25 text-callGreen">آمن بدون PIN</span>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="flex-1 px-4 pt-3.5 pb-safe overflow-x-hidden">
+
+            <!-- ================= TAB 1: QUICK TRANSFER ================= -->
+            <section id="tab-transfer" class="tab-panel space-y-3.5">
+
+                <!-- Provider Selection Cards -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold text-gray-300">اختر المحفظة أو البنك:</label>
+                        <button type="button" onclick="openCustomProviderModal()" class="text-[11px] font-bold text-callGreen hover:underline">+ إضافة جهة مخصصة</button>
+                    </div>
+                    <div id="provider-grid" class="grid grid-cols-2 gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Operation Type (for Jawwal Pay / PalPay) -->
+                <div id="op-type-container" class="hidden bg-cardDark border border-borderDark rounded-2xl p-2">
+                    <div id="op-type-buttons" class="grid grid-cols-3 gap-1.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <!-- Bank of Palestine iBURAQ Instructions -->
+                <div id="bop-instructions" class="hidden bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3 space-y-1">
+                    <div class="flex items-center gap-1.5 text-sky-300 font-bold text-xs">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                        </svg>
+                        إرشادات التحويل السريع عبر iBURAQ:
+                    </div>
+                    <p class="text-[11px] text-sky-100/90 leading-relaxed">
+                        اطلب <span class="font-mono font-bold bg-sky-500/20 px-1.5 py-0.5 rounded" dir="ltr">*267#</span> ← أدخل الرقم السري ← اضغط <span class="font-mono font-bold">#</span> للمزيد ← اختر <span class="font-bold">5</span> لخدمة <span class="font-bold">iBURAQ</span> ← أدخل رقم الهاتف ← اضغط <span class="font-bold">1</span> لتأكيد الاسم ← أدخل المبلغ.
+                    </p>
+                </div>
+
+                <!-- Recipient Phone Input -->
+                <div id="phone-card" class="bg-cardDark border border-borderDark rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-gray-300">رقم هاتف المستلم</span>
+                            <span id="network-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+                        </div>
+                        <button type="button" onclick="switchTab('contacts')" class="text-[11px] font-bold text-callGreen hover:underline">
+                            من جهات الاتصال
+                        </button>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="rec-name" type="text" placeholder="الاسم (اختياري)"
+                            class="w-1/3 bg-bgMain border border-borderDark rounded-xl px-2.5 py-2.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-callGreen transition">
+                        <input id="rec-phone" type="tel" inputmode="tel" oninput="onInputChanged()" placeholder="059xxxxxxx أو 056xxxxxxx"
+                            class="flex-1 bg-bgMain border border-borderDark rounded-xl px-3 py-2.5 text-base font-bold font-mono text-white placeholder-gray-500 focus:outline-none focus:border-callGreen transition text-right" dir="ltr">
+                    </div>
+                </div>
+
+                <!-- Amount & Currency Card -->
+                <div id="amount-card" class="bg-cardDark border border-borderDark rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-gray-300">المبلغ</span>
+                        <div class="inline-flex bg-bgMain p-1 rounded-xl border border-borderDark/80">
+                            <button type="button" onclick="setCurrency('₪')" data-curr="₪" class="curr-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">شيكل ₪</button>
+                            <button type="button" onclick="setCurrency('$')" data-curr="$" class="curr-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">دولار $</button>
+                            <button type="button" onclick="setCurrency('د.أ')" data-curr="د.أ" class="curr-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition">دينار</button>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center justify-center my-1">
+                        <input id="transfer-amount" type="number" inputmode="decimal" oninput="onInputChanged()" placeholder="0"
+                            class="w-full bg-transparent text-center text-4xl font-black text-white placeholder-gray-600 focus:outline-none py-1">
+                        <span id="amount-currency-label" class="absolute left-3 text-lg font-extrabold text-callGreen">₪</span>
+                    </div>
+
+                    <!-- Quick Preset Buttons: 10, 20, 50, 100, 200, 500 -->
+                    <div class="grid grid-cols-6 gap-1.5 mt-2.5">
+                        <button type="button" onclick="setAmount(10)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">10</button>
+                        <button type="button" onclick="setAmount(20)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">20</button>
+                        <button type="button" onclick="setAmount(50)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">50</button>
+                        <button type="button" onclick="setAmount(100)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">100</button>
+                        <button type="button" onclick="setAmount(200)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">200</button>
+                        <button type="button" onclick="setAmount(500)" class="py-1.5 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-xs font-bold text-gray-200 active:scale-95 transition">500</button>
+                    </div>
+                </div>
+
+                <!-- PIN Code Card -->
+                <div id="pin-card" class="bg-cardDark border border-borderDark rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-callGreen shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-300">الرقم السري (PIN)</span>
+                        </div>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <span class="text-[11px] font-semibold text-gray-400">تضمين الرقم السري في الكود</span>
+                            <input id="toggle-include-pin" type="checkbox" onchange="onPinOptionChanged()" class="sr-only peer">
+                            <div class="w-9 h-5 bg-bgMain border border-borderDark rounded-full relative peer-checked:bg-callGreen peer-checked:border-callGreen transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:w-3.5 after:h-3.5 after:bg-gray-300 peer-checked:after:bg-gray-950 after:rounded-full after:transition-transform peer-checked:after:-translate-x-4"></div>
+                        </label>
+                    </div>
+
+                    <div class="relative flex items-center">
+                        <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" oninput="onPinChanged()" placeholder="أدخل الرقم السري (مثال: 1234)"
+                            class="w-full bg-bgMain border border-borderDark rounded-xl pr-3.5 pl-11 py-2.5 text-base font-bold font-mono text-white placeholder-gray-500 focus:outline-none focus:border-callGreen transition tracking-widest">
+                        <button type="button" onclick="togglePinVisibility()" id="btn-toggle-pin-eye" aria-label="إظهار أو إخفاء الرقم السري"
+                            class="absolute left-2 p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-cardHover transition">
+                            <!-- Eye Icon (shown when hidden) -->
+                            <svg id="icon-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                            </svg>
+                            <!-- Eye Slash Icon (shown when visible) -->
+                            <svg id="icon-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input id="checkbox-save-pin" type="checkbox" onchange="onSavePinCheckboxChanged()" class="w-4 h-4 rounded accent-emerald-500 bg-bgMain border-borderDark">
+                            <span class="text-[11px] font-semibold text-gray-300">حفظ الرقم السري محلياً لهذه الجهة</span>
+                        </label>
+                        <p class="text-[10px] text-gray-500 flex items-center gap-1 pr-6">
+                            <span>🔒</span>
+                            <span>تنبيه خصوصية: يُحفظ الرقم السري على جهازك فقط (localStorage) ولا يُرسل لأي جهة خارجية.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Live USSD Code Preview Card -->
+                <div class="bg-cardDark border border-callGreen/35 rounded-2xl p-3.5 text-center space-y-2">
+                    <div class="flex items-center justify-between text-[11px] text-gray-400">
+                        <span class="font-bold text-gray-300">الكود الجاهز للاتصال</span>
+                        <span id="preview-provider-label" class="font-bold text-callGreen">جوال باي</span>
+                    </div>
+                    <div id="ussd-preview" dir="ltr" class="font-mono text-2xl font-black tracking-wide text-white bg-bgMain border border-borderDark rounded-xl py-2.5 px-3 select-all break-all">
+                        *110*1*phone*amount#
+                    </div>
+
+                    <!-- Secondary Actions Row -->
+                    <div class="grid grid-cols-3 gap-2 pt-1">
+                        <button type="button" onclick="copyCurrentCode()" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-[11px] font-bold text-gray-200 active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5 text-callGreen" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5A3.375 3.375 0 0 0 6.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0 0 15 2.25h-1.5a2.251 2.251 0 0 0-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 0 0-9-9Z" />
+                            </svg>
+                            نسخ الكود
+                        </button>
+                        <button type="button" onclick="shareWhatsApp()" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 text-[11px] font-bold text-emerald-300 active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            واتساب
+                        </button>
+                        <button type="button" onclick="saveTransferToHistory(true)" class="flex items-center justify-center gap-1 py-2 px-2 rounded-xl bg-bgMain hover:bg-cardHover border border-borderDark text-[11px] font-bold text-gray-200 active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                            </svg>
+                            حفظ بالسجل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- HUGE ANDROID-STYLE CALL BUTTON (TOP PRIORITY) -->
+                <div class="pt-1 pb-2 flex flex-col items-center">
+                    <button type="button" onclick="callNow()" id="huge-call-btn"
+                        class="w-full h-20 rounded-full bg-callGreen hover:bg-callGreenDark text-gray-950 font-black text-2xl flex items-center justify-center gap-3.5 call-btn-shadow transition-all duration-150 select-none">
+                        <span class="w-12 h-12 rounded-full bg-gray-950/15 flex items-center justify-center">
+                            <svg class="w-8 h-8 fill-gray-950" viewBox="0 0 24 24">
+                                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                            </svg>
+                        </span>
+                        <span>اتصل الآن</span>
+                    </button>
+                    <p class="text-[11px] text-gray-500 mt-2">يفتح شاشة الاتصال مع ترميز علامة # تلقائياً</p>
+                </div>
+
+            </section>
+
+            <!-- ================= TAB 2: CONTACTS ================= -->
+            <section id="tab-contacts" class="tab-panel hidden space-y-4">
+                <div class="flex gap-2">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                        <input id="contact-search" type="text" oninput="renderContacts()" placeholder="ابحث بالاسم أو الرقم أو المحفظة..."
+                            class="w-full bg-cardDark border border-borderDark rounded-2xl pr-10 pl-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-callGreen transition">
+                    </div>
+                    <button type="button" onclick="openAddContactModal()"
+                        class="px-4 py-2.5 rounded-2xl bg-callGreen hover:bg-callGreenDark text-gray-950 font-extrabold text-sm flex items-center gap-1 shrink-0 active:scale-95 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        إضافة
+                    </button>
+                </div>
+                <div id="contacts-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- ================= TAB 3: HISTORY ================= -->
+            <section id="tab-history" class="tab-panel hidden space-y-4">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5">
+                        <p class="text-[11px] font-semibold text-gray-400">إجمالي العمليات</p>
+                        <p id="stat-total-count" class="text-2xl font-black text-white mt-0.5">0</p>
+                    </div>
+                    <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5">
+                        <p class="text-[11px] font-semibold text-gray-400">عمليات اليوم</p>
+                        <p id="stat-today-count" class="text-2xl font-black text-callGreen mt-0.5">0</p>
+                    </div>
+                </div>
+                <div id="stat-currency-totals" class="grid grid-cols-3 gap-2"></div>
+                <div class="flex items-center justify-between pt-1">
+                    <h2 class="text-sm font-bold text-gray-200">سجل التحويلات السابقة</h2>
+                    <button type="button" onclick="clearHistory()" class="text-xs font-bold text-rose-400 hover:text-rose-300 transition">مسح السجل</button>
+                </div>
+                <div id="history-list" class="space-y-2.5"></div>
+            </section>
+
+            <!-- ================= TAB 4: USSD CODES DIRECTORY ================= -->
+            <section id="tab-codes" class="tab-panel hidden space-y-3.5">
+                <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5">
+                    <h2 class="text-sm font-extrabold text-white">دليل أكواد USSD الحقيقية في فلسطين</h2>
+                    <p class="text-[11px] text-gray-400 mt-0.5">اضغط على أي كود للاتصال المباشر أو النسخ فوراً.</p>
+                </div>
+                <div id="codes-directory-list" class="space-y-2.5"></div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation Bar (Android Dialer Style - 4 Tabs) -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 px-3 bottom-nav-safe pointer-events-none">
+            <div class="bg-cardDark/95 backdrop-blur-xl border border-borderDark rounded-3xl p-1.5 shadow-2xl grid grid-cols-4 gap-1 pointer-events-auto">
+                <button type="button" onclick="switchTab('transfer')" id="nav-transfer"
+                    class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-callGreen/15 text-callGreen transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                    <span class="text-[10px] font-bold">التحويل</span>
+                </button>
+
+                <button type="button" onclick="switchTab('contacts')" id="nav-contacts"
+                    class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-400 hover:text-gray-200 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+                    </svg>
+                    <span class="text-[10px] font-bold">جهات الاتصال</span>
+                </button>
+
+                <button type="button" onclick="switchTab('history')" id="nav-history"
+                    class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-400 hover:text-gray-200 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                    <span class="text-[10px] font-bold">السجل</span>
+                </button>
+
+                <button type="button" onclick="switchTab('codes')" id="nav-codes"
+                    class="nav-btn flex flex-col items-center justify-center py-2 px-1 rounded-2xl text-gray-400 hover:text-gray-200 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 8.25h15m-16.5 7.5h15m-1.8-13.5-3.9 19.5m-2.1-19.5-3.9 19.5" />
+                    </svg>
+                    <span class="text-[10px] font-bold">الأكواد</span>
+                </button>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- ================= MODAL: ADD CONTACT ================= -->
+    <div id="modal-add-contact" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-cardDark border border-borderDark rounded-3xl p-5 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">إضافة جهة اتصال مفضلة</h3>
+                <button type="button" onclick="closeModal('modal-add-contact')" class="p-1.5 rounded-xl bg-bgMain text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <input id="new-c-name" type="text" placeholder="الاسم (مثال: أحمد)"
+                class="w-full bg-bgMain border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-callGreen">
+            <input id="new-c-phone" type="tel" inputmode="tel" placeholder="رقم الهاتف (059 / 056)" dir="ltr"
+                class="w-full bg-bgMain border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-callGreen text-right font-mono">
+            <select id="new-c-provider" class="w-full bg-bgMain border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-callGreen">
+                <!-- Populated via JS -->
+            </select>
+            <button type="button" onclick="saveNewContact()" class="w-full py-3 rounded-2xl bg-callGreen hover:bg-callGreenDark text-gray-950 font-extrabold text-sm transition">
+                حفظ جهة الاتصال
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: ADD CUSTOM PROVIDER ================= -->
+    <div id="modal-custom-provider" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-cardDark border border-borderDark rounded-3xl p-5 space-y-3.5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">إضافة محفظة / بنك مخصص</h3>
+                <button type="button" onclick="closeModal('modal-custom-provider')" class="p-1.5 rounded-xl bg-bgMain text-gray-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-[11px] text-gray-400 leading-relaxed">
+                يمكنك استخدام المتغيرات <span class="font-mono text-callGreen">{phone}</span> للرقم، <span class="font-mono text-callGreen">{amount}</span> للمبلغ، و <span class="font-mono text-callGreen">{pin}</span> للرقم السري داخل كود USSD.
+            </p>
+            <input id="custom-p-name" type="text" placeholder="اسم الجهة (مثال: بنك القدس)"
+                class="w-full bg-bgMain border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-callGreen">
+            <input id="custom-p-code" type="text" placeholder="مثال: *123*{phone}*{amount}*{pin}#" dir="ltr"
+                class="w-full bg-bgMain border border-borderDark rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-callGreen text-right font-mono">
+            <button type="button" onclick="saveCustomProvider()" class="w-full py-3 rounded-2xl bg-callGreen hover:bg-callGreenDark text-gray-950 font-extrabold text-sm transition">
+                حفظ وإضافة الجهة
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200">
+        <div class="bg-gray-900 border border-callGreen/50 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-callGreen"></span>
+            <span id="toast-msg">تم</span>
+        </div>
+    </div>
+
+    <script>
+        // ================= OFFICIAL PALESTINE PROVIDERS & USSD CODES =================
+        const BUILTIN_PROVIDERS = [
+            {
+                id: 'jawwalpay',
+                name: 'جوال باي',
+                subtitle: 'Jawwal Pay',
+                color: 'text-emerald-400',
+                hasOpTypes: true,
+                ops: [
+                    { id: 'friend', label: 'لصديق', template: '*110*1*{phone}*{amount}#', needsPhone: true, needsAmount: true },
+                    { id: 'merchant', label: 'لتاجر', template: '*110*2*{phone}*{amount}#', needsPhone: true, needsAmount: true },
+                    { id: 'menu', label: 'القائمة *110#', template: '*110#', needsPhone: false, needsAmount: false }
+                ]
+            },
+            {
+                id: 'palpay',
+                name: 'بال باي',
+                subtitle: 'PalPay',
+                color: 'text-amber-400',
+                hasOpTypes: true,
+                ops: [
+                    { id: 'direct', label: 'تحويل مباشر', template: '*370*1*1*{phone}*{amount}#', needsPhone: true, needsAmount: true },
+                    { id: 'menu', label: 'القائمة *370#', template: '*370#', needsPhone: false, needsAmount: false }
+                ]
+            },
+            {
+                id: 'bop',
+                name: 'بنك فلسطين',
+                subtitle: 'iBURAQ • *267#',
+                color: 'text-sky-400',
+                hasOpTypes: false,
+                ops: [
+                    { id: 'main', label: 'القائمة', template: '*267#', needsPhone: false, needsAmount: false }
+                ],
+                showBopGuide: true
+            },
+            {
+                id: 'pib',
+                name: 'الإسلامي الفلسطيني',
+                subtitle: 'إسلامي توك IVR',
+                color: 'text-teal-300',
+                hasOpTypes: false,
+                ops: [
+                    { id: 'ivr', label: 'اتصال صوتي', template: '1700220220', needsPhone: false, needsAmount: false }
+                ]
+            }
+        ];
+
+        const DIRECTORY_ITEMS = [
+            { group: 'محفظة جوال باي (Jawwal Pay)', items: [
+                { label: 'تحويل لصديق (مباشر)', code: '*110*1*{phone}*{amount}#', dialable: '*110#' },
+                { label: 'دفع لتاجر (مباشر)', code: '*110*2*{phone}*{amount}#', dialable: '*110#' },
+                { label: 'القائمة الرئيسية', code: '*110#', dialable: '*110#' }
+            ]},
+            { group: 'محفظة بال باي (PalPay)', items: [
+                { label: 'تحويل مباشر', code: '*370*1*1*{phone}*{amount}#', dialable: '*370#' },
+                { label: 'القائمة الرئيسية', code: '*370#', dialable: '*370#' }
+            ]},
+            { group: 'بنك فلسطين (Bank of Palestine)', items: [
+                { label: 'كود USSD الرسمي وخدمة iBURAQ', code: '*267#', dialable: '*267#' }
+            ]},
+            { group: 'البنك الإسلامي الفلسطيني (إسلامي توك)', items: [
+                { label: 'الخدمة الصوتية (IVR)', code: '1700220220', dialable: '1700220220' }
+            ]}
+        ];
+
+        let state = {
+            activeTab: 'transfer',
+            providerId: 'jawwalpay',
+            opId: 'friend',
+            currency: '₪',
+            includePin: false,
+            pinVisible: false,
+            savedPins: {},
+            customProviders: [],
+            contacts: [],
+            history: []
+        };
+
+        // ================= INIT & STORAGE =================
+        function init() {
+            try {
+                state.customProviders = JSON.parse(localStorage.getItem('qt_custom_providers')) || [];
+                state.savedPins = JSON.parse(localStorage.getItem('qt_saved_pins')) || {};
+                state.includePin = localStorage.getItem('qt_include_pin') === 'true';
+                state.contacts = JSON.parse(localStorage.getItem('qt_contacts_v2')) || [
+                    { id: 'c1', name: 'مثال: أحمد', phone: '0599000000', providerId: 'jawwalpay' },
+                    { id: 'c2', name: 'مثال: محمود', phone: '0569000000', providerId: 'palpay' }
+                ];
+                state.history = JSON.parse(localStorage.getItem('qt_history_v2')) || [];
+            } catch (e) {
+                state.customProviders = [];
+                state.savedPins = {};
+                state.includePin = false;
+                state.contacts = [];
+                state.history = [];
+            }
+
+            const includeToggle = document.getElementById('toggle-include-pin');
+            if (includeToggle) includeToggle.checked = state.includePin;
+
+            renderProviders();
+            setCurrency('₪');
+            selectProvider('jawwalpay');
+            renderCodesDirectory();
+            renderContacts();
+            renderHistory();
+        }
+
+        function saveStorage() {
+            try {
+                localStorage.setItem('qt_custom_providers', JSON.stringify(state.customProviders));
+                localStorage.setItem('qt_saved_pins', JSON.stringify(state.savedPins));
+                localStorage.setItem('qt_include_pin', String(state.includePin));
+                localStorage.setItem('qt_contacts_v2', JSON.stringify(state.contacts));
+                localStorage.setItem('qt_history_v2', JSON.stringify(state.history));
+            } catch (e) {}
+        }
+
+        function getAllProviders() {
+            return [...BUILTIN_PROVIDERS, ...state.customProviders];
+        }
+
+        function getCurrentProvider() {
+            return getAllProviders().find(p => p.id === state.providerId) || BUILTIN_PROVIDERS[0];
+        }
+
+        function getCurrentOp() {
+            const p = getCurrentProvider();
+            return p.ops.find(o => o.id === state.opId) || p.ops[0];
+        }
+
+        // ================= UI RENDERING =================
+        function renderProviders() {
+            const grid = document.getElementById('provider-grid');
+            const all = getAllProviders();
+            grid.innerHTML = all.map(p => {
+                const isActive = p.id === state.providerId;
+                return `
+                    <button type="button" onclick="selectProvider('${p.id}')"
+                        class="text-right p-3 rounded-2xl border transition active:scale-[0.97]
+                        ${isActive
+                            ? 'bg-callGreen/15 border-callGreen text-white shadow-sm shadow-callGreen/20'
+                            : 'bg-cardDark border-borderDark text-gray-300 hover:bg-cardHover'}">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-sm font-extrabold truncate">${escapeHtml(p.name)}</span>
+                            ${isActive ? '<span class="w-2.5 h-2.5 rounded-full bg-callGreen shrink-0"></span>' : ''}
+                        </div>
+                        <span class="text-[10px] text-gray-400 font-semibold block truncate mt-0.5" dir="ltr" style="text-align:right;">${escapeHtml(p.subtitle || p.ops[0].template)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectProvider(id) {
+            state.providerId = id;
+            const p = getCurrentProvider();
+            state.opId = p.ops[0].id;
+            renderProviders();
+
+            // Operation Type Chips
+            const opContainer = document.getElementById('op-type-container');
+            const opButtons = document.getElementById('op-type-buttons');
+            if (p.hasOpTypes && p.ops.length > 1) {
+                opContainer.classList.remove('hidden');
+                opButtons.className = `grid gap-1.5 ${p.ops.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`;
+                opButtons.innerHTML = p.ops.map(op => {
+                    const active = op.id === state.opId;
+                    return `
+                        <button type="button" onclick="selectOp('${op.id}')"
+                            class="py-2 px-1 rounded-xl text-xs font-bold transition
+                            ${active ? 'bg-callGreen text-gray-950' : 'text-gray-400 hover:text-white bg-bgMain'}">
+                            ${op.label}
+                        </button>
+                    `;
+                }).join('');
+            } else {
+                opContainer.classList.add('hidden');
+            }
+
+            // Bank of Palestine iBURAQ Guide
+            const bopGuide = document.getElementById('bop-instructions');
+            if (p.showBopGuide) bopGuide.classList.remove('hidden');
+            else bopGuide.classList.add('hidden');
+
+            loadProviderPin(id);
+            updatePreview();
+        }
+
+        function loadProviderPin(providerId) {
+            const pinInput = document.getElementById('pin-input');
+            const saveChk = document.getElementById('checkbox-save-pin');
+            const saved = state.savedPins[providerId] || '';
+            if (saved) {
+                pinInput.value = saved;
+                saveChk.checked = true;
+            } else {
+                pinInput.value = '';
+                saveChk.checked = false;
+            }
+        }
+
+        function togglePinVisibility() {
+            state.pinVisible = !state.pinVisible;
+            const pinInput = document.getElementById('pin-input');
+            const eyeOpen = document.getElementById('icon-eye-open');
+            const eyeClosed = document.getElementById('icon-eye-closed');
+            if (state.pinVisible) {
+                pinInput.type = 'text';
+                eyeOpen.classList.add('hidden');
+                eyeClosed.classList.remove('hidden');
+            } else {
+                pinInput.type = 'password';
+                eyeOpen.classList.remove('hidden');
+                eyeClosed.classList.add('hidden');
+            }
+            updatePreview();
+        }
+
+        function onPinOptionChanged() {
+            state.includePin = document.getElementById('toggle-include-pin').checked;
+            saveStorage();
+            updatePreview();
+        }
+
+        function onPinChanged() {
+            const saveChk = document.getElementById('checkbox-save-pin');
+            const val = document.getElementById('pin-input').value.trim();
+            if (saveChk.checked) {
+                if (val) state.savedPins[state.providerId] = val;
+                else delete state.savedPins[state.providerId];
+                saveStorage();
+            }
+            updatePreview();
+        }
+
+        function onSavePinCheckboxChanged() {
+            const saveChk = document.getElementById('checkbox-save-pin');
+            const val = document.getElementById('pin-input').value.trim();
+            if (saveChk.checked) {
+                if (val) {
+                    state.savedPins[state.providerId] = val;
+                    showToast('تم حفظ الرقم السري محلياً لهذه الجهة');
+                }
+            } else {
+                delete state.savedPins[state.providerId];
+                showToast('تم إلغاء حفظ الرقم السري لهذه الجهة');
+            }
+            saveStorage();
+        }
+
+        function selectOp(opId) {
+            state.opId = opId;
+            const p = getCurrentProvider();
+            const opButtons = document.getElementById('op-type-buttons');
+            opButtons.innerHTML = p.ops.map(op => {
+                const active = op.id === state.opId;
+                return `
+                    <button type="button" onclick="selectOp('${op.id}')"
+                        class="py-2 px-1 rounded-xl text-xs font-bold transition
+                        ${active ? 'bg-callGreen text-gray-950' : 'text-gray-400 hover:text-white bg-bgMain'}">
+                        ${op.label}
+                    </button>
+                `;
+            }).join('');
+            updatePreview();
+        }
+
+        function setCurrency(curr) {
+            state.currency = curr;
+            document.getElementById('amount-currency-label').textContent = curr;
+            document.querySelectorAll('.curr-btn').forEach(btn => {
+                if (btn.dataset.curr === curr) {
+                    btn.classList.add('bg-callGreen', 'text-gray-950');
+                    btn.classList.remove('text-gray-400');
+                } else {
+                    btn.classList.remove('bg-callGreen', 'text-gray-950');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+            updatePreview();
+        }
+
+        function setAmount(val) {
+            document.getElementById('transfer-amount').value = val;
+            onInputChanged();
+        }
+
+        function detectNetwork(phone) {
+            const clean = phone.replace(/\D/g, '');
+            const badge = document.getElementById('network-badge');
+            if (clean.startsWith('059') || clean.startsWith('97059') || clean.startsWith('97259')) {
+                badge.textContent = 'جوال 059';
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                badge.classList.remove('hidden');
+            } else if (clean.startsWith('056') || clean.startsWith('97056') || clean.startsWith('97256')) {
+                badge.textContent = 'أوريدو 056';
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30';
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function onInputChanged() {
+            const phone = document.getElementById('rec-phone').value.trim();
+            detectNetwork(phone);
+            updatePreview();
+        }
+
+        function buildUssdCode(forDisplay = true) {
+            const op = getCurrentOp();
+            const phoneRaw = document.getElementById('rec-phone').value.replace(/\s+/g, '');
+            const amountRaw = document.getElementById('transfer-amount').value.trim();
+            const pinRaw = (document.getElementById('pin-input')?.value || '').trim();
+            const maskedPin = pinRaw ? '*'.repeat(pinRaw.length) : '';
+            const pinForCode = forDisplay
+                ? (state.pinVisible ? pinRaw : maskedPin)
+                : pinRaw;
+
+            let code = op.template;
+            if (code.includes('{phone}')) {
+                code = code.replace('{phone}', phoneRaw || (forDisplay ? 'phone' : ''));
+            }
+            if (code.includes('{amount}')) {
+                code = code.replace('{amount}', amountRaw || (forDisplay ? 'amount' : ''));
+            }
+
+            if (code.includes('{pin}')) {
+                if (state.includePin && pinRaw) {
+                    code = code.replace('{pin}', pinForCode);
+                } else {
+                    code = code.replace('*{pin}', '').replace('{pin}', '');
+                }
+            } else if (state.includePin && pinRaw && code.startsWith('*') && code.endsWith('#') && op.needsAmount) {
+                code = code.slice(0, -1) + '*' + pinForCode + '#';
+            }
+
+            return code;
+        }
+
+        function updatePreview() {
+            const p = getCurrentProvider();
+            const op = getCurrentOp();
+            document.getElementById('preview-provider-label').textContent = `${p.name} • ${op.label}`;
+            document.getElementById('ussd-preview').textContent = buildUssdCode(true);
+
+            // Dim phone/amount cards gently if op doesn't need them
+            const phoneCard = document.getElementById('phone-card');
+            const amountCard = document.getElementById('amount-card');
+            phoneCard.style.opacity = op.needsPhone ? '1' : '0.55';
+            amountCard.style.opacity = op.needsAmount ? '1' : '0.55';
+        }
+
+        // ================= CALL & ACTIONS =================
+        function dialRaw(code) {
+            if (!code) return;
+            const encoded = code.replace(/#/g, '%23');
+            window.location.href = `tel:${encoded}`;
+        }
+
+        function callNow() {
+            const op = getCurrentOp();
+            const phone = document.getElementById('rec-phone').value.trim();
+            const amount = document.getElementById('transfer-amount').value.trim();
+
+            if (op.needsPhone && !phone) {
+                showToast('أدخل رقم هاتف المستلم أولاً');
+                document.getElementById('rec-phone').focus();
+                return;
+            }
+            if (op.needsAmount && (!amount || Number(amount) <= 0)) {
+                showToast('أدخل المبلغ أولاً');
+                document.getElementById('transfer-amount').focus();
+                return;
+            }
+
+            const finalCode = buildUssdCode(false);
+            if (op.needsAmount && amount) {
+                saveTransferToHistory(false);
+            }
+            dialRaw(finalCode);
+        }
+
+        function copyText(text, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(msg || 'تم النسخ بنجاح');
+            } catch (e) {
+                showToast('تعذر النسخ، حاول يدوياً');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyCurrentCode() {
+            copyText(buildUssdCode(true), 'تم نسخ الكود');
+        }
+
+        function shareWhatsApp() {
+            const p = getCurrentProvider();
+            const phone = document.getElementById('rec-phone').value.trim();
+            const amount = document.getElementById('transfer-amount').value.trim();
+            const code = buildUssdCode(true);
+            const lines = [
+                `تفاصيل التحويل السريع (${p.name}):`,
+                phone ? `• رقم الهاتف: ${phone}` : '',
+                amount ? `• المبلغ: ${amount} ${state.currency}` : '',
+                `• الكود: ${code}`
+            ].filter(Boolean);
+            window.open(`https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+        }
+
+        function saveTransferToHistory(showMsg = true) {
+            const p = getCurrentProvider();
+            const phone = document.getElementById('rec-phone').value.trim();
+            const name = document.getElementById('rec-name').value.trim() || phone || p.name;
+            const amount = Number(document.getElementById('transfer-amount').value || 0);
+            const code = buildUssdCode(true);
+
+            state.history.unshift({
+                id: 'h_' + Date.now(),
+                timestamp: new Date().toISOString(),
+                providerId: p.id,
+                providerName: p.name,
+                opId: state.opId,
+                name,
+                phone,
+                amount,
+                currency: state.currency,
+                code
+            });
+            saveStorage();
+            renderHistory();
+            if (showMsg) showToast('تم حفظ العملية في السجل');
+        }
+
+        // ================= TABS =================
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-callGreen/15', 'text-callGreen');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('nav-' + tabId);
+            activeBtn.classList.add('bg-callGreen/15', 'text-callGreen');
+            activeBtn.classList.remove('text-gray-400');
+
+            if (tabId === 'contacts') renderContacts();
+            if (tabId === 'history') renderHistory();
+        }
+
+        // ================= CONTACTS =================
+        function renderContacts() {
+            const q = (document.getElementById('contact-search').value || '').trim().toLowerCase();
+            const list = document.getElementById('contacts-list');
+            const filtered = state.contacts.filter(c => {
+                const pName = (getAllProviders().find(p => p.id === c.providerId)?.name || '').toLowerCase();
+                return c.name.toLowerCase().includes(q) || c.phone.includes(q) || pName.includes(q);
+            });
+
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 bg-cardDark border border-borderDark rounded-2xl text-sm text-gray-400">لا توجد جهات اتصال مطابقة</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(c => {
+                const p = getAllProviders().find(x => x.id === c.providerId);
+                return `
+                    <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5 space-y-2.5">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">${escapeHtml(c.name)}</h4>
+                                <p class="text-xs font-mono text-gray-400 mt-0.5" dir="ltr" style="text-align:right;">${escapeHtml(c.phone)}</p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-bgMain border border-borderDark text-callGreen">${escapeHtml(p ? p.name : 'محفظة')}</span>
+                        </div>
+                        <div class="flex gap-2 pt-1 border-t border-borderDark/60">
+                            <button type="button" onclick="loadContact('${c.id}')" class="flex-1 py-1.5 rounded-xl bg-callGreen/15 hover:bg-callGreen/25 text-callGreen text-xs font-bold transition">تحويل سريع</button>
+                            <button type="button" onclick="copyText('${escapeJs(c.phone)}', 'تم نسخ الرقم')" class="px-3 py-1.5 rounded-xl bg-bgMain border border-borderDark text-gray-200 text-xs font-bold transition">نسخ</button>
+                            <button type="button" onclick="deleteContact('${c.id}')" class="px-3 py-1.5 rounded-xl bg-rose-500/10 text-rose-400 text-xs font-bold transition">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openAddContactModal() {
+            const sel = document.getElementById('new-c-provider');
+            sel.innerHTML = getAllProviders().map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+            document.getElementById('new-c-name').value = '';
+            document.getElementById('new-c-phone').value = '';
+            const modal = document.getElementById('modal-add-contact');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function saveNewContact() {
+            const name = document.getElementById('new-c-name').value.trim();
+            const phone = document.getElementById('new-c-phone').value.trim();
+            const providerId = document.getElementById('new-c-provider').value;
+            if (!name || !phone) {
+                showToast('أدخل الاسم ورقم الهاتف');
+                return;
+            }
+            state.contacts.unshift({ id: 'c_' + Date.now(), name, phone, providerId });
+            saveStorage();
+            closeModal('modal-add-contact');
+            renderContacts();
+            showToast('تم حفظ جهة الاتصال');
+        }
+
+        function deleteContact(id) {
+            state.contacts = state.contacts.filter(c => c.id !== id);
+            saveStorage();
+            renderContacts();
+        }
+
+        function loadContact(id) {
+            const c = state.contacts.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('rec-name').value = c.name;
+            document.getElementById('rec-phone').value = c.phone;
+            if (c.providerId) selectProvider(c.providerId);
+            onInputChanged();
+            switchTab('transfer');
+            showToast(`تم اختيار ${c.name}`);
+        }
+
+        // ================= CUSTOM PROVIDER =================
+        function openCustomProviderModal() {
+            document.getElementById('custom-p-name').value = '';
+            document.getElementById('custom-p-code').value = '';
+            const modal = document.getElementById('modal-custom-provider');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function saveCustomProvider() {
+            const name = document.getElementById('custom-p-name').value.trim();
+            const code = document.getElementById('custom-p-code').value.trim();
+            if (!name || !code) {
+                showToast('أدخل اسم الجهة وكود USSD');
+                return;
+            }
+            const id = 'custom_' + Date.now();
+            state.customProviders.push({
+                id,
+                name,
+                subtitle: code,
+                hasOpTypes: false,
+                ops: [{
+                    id: 'custom_op',
+                    label: 'تحويل مخصص',
+                    template: code,
+                    needsPhone: code.includes('{phone}'),
+                    needsAmount: code.includes('{amount}')
+                }]
+            });
+            saveStorage();
+            closeModal('modal-custom-provider');
+            selectProvider(id);
+            showToast(`تمت إضافة ${name}`);
+        }
+
+        // ================= HISTORY =================
+        function renderHistory() {
+            const todayStr = new Date().toISOString().slice(0, 10);
+            document.getElementById('stat-total-count').textContent = state.history.length;
+            document.getElementById('stat-today-count').textContent = state.history.filter(h => (h.timestamp || '').slice(0, 10) === todayStr).length;
+
+            const totals = { '₪': 0, '$': 0, 'د.أ': 0 };
+            state.history.forEach(h => {
+                if (totals[h.currency] !== undefined && h.amount) totals[h.currency] += Number(h.amount);
+            });
+            document.getElementById('stat-currency-totals').innerHTML = Object.entries(totals).map(([curr, val]) => `
+                <div class="bg-cardDark border border-borderDark rounded-xl p-2.5 text-center">
+                    <p class="text-[10px] text-gray-400 font-semibold">إجمالي (${curr})</p>
+                    <p class="text-sm font-extrabold text-white mt-0.5">${val.toLocaleString('en-US')}</p>
+                </div>
+            `).join('');
+
+            const list = document.getElementById('history-list');
+            if (state.history.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 bg-cardDark border border-borderDark rounded-2xl text-sm text-gray-400">لا توجد عمليات مسجلة بعد</div>`;
+                return;
+            }
+
+            list.innerHTML = state.history.map(h => {
+                const d = new Date(h.timestamp);
+                const time = d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                const date = d.toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
+                return `
+                    <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="text-sm font-bold text-white">${escapeHtml(h.name)}</h4>
+                                    <span class="text-[10px] px-2 py-0.5 rounded-md bg-bgMain border border-borderDark text-gray-300">${escapeHtml(h.providerName)}</span>
+                                </div>
+                                <p class="text-[11px] text-gray-400 mt-0.5">${date} • ${time}</p>
+                            </div>
+                            <span class="text-base font-black text-callGreen">${h.amount ? h.amount + ' ' + h.currency : ''}</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-1.5 border-t border-borderDark/60">
+                            <span class="text-[11px] font-mono text-gray-500 truncate max-w-[60%]" dir="ltr">${escapeHtml(h.code)}</span>
+                            <button type="button" onclick="repeatHistory('${h.id}')" class="px-3 py-1 rounded-xl bg-callGreen/15 hover:bg-callGreen/25 text-callGreen text-xs font-bold transition">إعادة التحويل</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function repeatHistory(id) {
+            const h = state.history.find(x => x.id === id);
+            if (!h) return;
+            selectProvider(h.providerId);
+            if (h.opId) selectOp(h.opId);
+            setCurrency(h.currency || '₪');
+            document.getElementById('rec-name').value = h.name || '';
+            document.getElementById('rec-phone').value = h.phone || '';
+            document.getElementById('transfer-amount').value = h.amount || '';
+            onInputChanged();
+            switchTab('transfer');
+            showToast('تم تحميل بيانات العملية');
+        }
+
+        function clearHistory() {
+            state.history = [];
+            saveStorage();
+            renderHistory();
+            showToast('تم مسح السجل');
+        }
+
+        // ================= USSD DIRECTORY =================
+        function renderCodesDirectory() {
+            const container = document.getElementById('codes-directory-list');
+            container.innerHTML = DIRECTORY_ITEMS.map(section => `
+                <div class="bg-cardDark border border-borderDark rounded-2xl p-3.5 space-y-2.5">
+                    <h3 class="text-xs font-extrabold text-callGreen">${escapeHtml(section.group)}</h3>
+                    <div class="space-y-2">
+                        ${section.items.map(item => `
+                            <div class="flex items-center justify-between gap-2 bg-bgMain border border-borderDark rounded-xl p-2.5">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-white truncate">${escapeHtml(item.label)}</p>
+                                    <p class="text-xs font-mono text-gray-400 mt-0.5 truncate" dir="ltr" style="text-align:right;">${escapeHtml(item.code)}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="copyText('${escapeJs(item.code)}', 'تم نسخ الكود')" class="px-2.5 py-2 rounded-xl bg-cardDark border border-borderDark text-gray-300 text-[11px] font-bold">نسخ</button>
+                                    <button type="button" onclick="dialRaw('${escapeJs(item.dialable)}')" class="px-3 py-2 rounded-xl bg-callGreen text-gray-950 text-[11px] font-extrabold flex items-center gap-1 active:scale-95 transition">
+                                        اتصال
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ================= HELPERS =================
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            t.classList.remove('opacity-0', '-translate-y-2');
+            t.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.add('opacity-0', '-translate-y-2');
+                t.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function escapeJs(str) {
+            return String(str || '').replace(/'/g, "\\'");
+        }
+
+        init();
+    </script>
+</body>
+</html>
