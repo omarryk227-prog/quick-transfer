@@ -38,6 +38,19 @@ jobs:
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           sed -i 's|</manifest>|<queries><intent><action android:name="android.intent.action.DIAL" /><data android:scheme="tel" /></intent></queries></manifest>|' "$MANIFEST"
 
+      - name: Set App Icon
+        run: |
+          if [ -f "1798141614695.jpg" ]; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+            for dir in android/app/src/main/res/mipmap-*; do
+              if [ -d "$dir" ]; then
+                convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher.png"
+                convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher_round.png"
+                convert 1798141614695.jpg -resize 432x432 "$dir/ic_launcher_foreground.png"
+              fi
+            done
+          fi
+
       - name: Build Debug APK
         working-directory: android
         run: |
