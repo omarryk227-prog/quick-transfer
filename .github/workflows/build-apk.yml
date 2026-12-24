@@ -42,12 +42,12 @@ jobs:
         run: |
           if [ -f "1798141614695.jpg" ]; then
             sudo apt-get update && sudo apt-get install -y imagemagick
-            for dir in android/app/src/main/res/mipmap-*; do
-              if [ -d "$dir" ]; then
-                convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher.png"
-                convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher_round.png"
-                convert 1798141614695.jpg -resize 432x432 "$dir/ic_launcher_foreground.png"
-              fi
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+              mkdir -p "$dir"
+              convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher.png"
+              convert 1798141614695.jpg -resize 192x192 "$dir/ic_launcher_round.png"
+              convert 1798141614695.jpg -resize 432x432 "$dir/ic_launcher_foreground.png"
             done
           fi
 
