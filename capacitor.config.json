@@ -1,0 +1,8 @@
+{
+  "appId": "com.quick.transfer",
+  "appName": "تحويل سريع",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
