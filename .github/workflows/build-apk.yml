@@ -33,10 +33,10 @@ jobs:
       - name: Sync web files to Android
         run: npx cap sync android
 
-      - name: Allow tel links in AndroidManifest
+      - name: Configure AndroidManifest permissions
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
-          sed -i 's|</manifest>|<queries><intent><action android:name="android.intent.action.DIAL" /><data android:scheme="tel" /></intent></queries></manifest>|' "$MANIFEST"
+          sed -i 's|</manifest>|<uses-permission android:name="android.permission.READ_CONTACTS" /><queries><intent><action android:name="android.intent.action.DIAL" /><data android:scheme="tel" /></intent></queries></manifest>|' "$MANIFEST"
 
       - name: Set App Icon
         run: |
