@@ -775,3 +775,415 @@
         </div>
 
         <div class="pills-row"
+        <div class="pills-row" style="margin-top:0; margin-bottom:12px;" id="contactFilters">
+          <button class="pill active" data-filter="all" onclick="setContactFilter('all')">الكل</button>
+          <button class="pill fav-pill" data-filter="favorites" onclick="setContactFilter('favorites')">المفضلة ★</button>
+          <button class="pill" data-filter="phone" onclick="setContactFilter('phone')">الهاتف</button>
+          <button class="pill" data-filter="manual" onclick="setContactFilter('manual')">مضافة يدوياً</button>
+        </div>
+
+        <div id="contactsList"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: History -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>ملخص التحويلات</span>
+          <button class="btn-link" style="color:#f87171" onclick="clearHistory()">مسح السجل</button>
+        </div>
+        <div class="stats-grid" id="historyStats"></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Codes Directory -->
+    <section id="tab-codes" class="tab-panel">
+      <div class="card">
+        <div class="section-title"><span>دليل أكواد USSD والأرقام السريعة</span></div>
+        <div id="codesDirectory"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="transfer" onclick="switchTab('transfer')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>التحويل</span>
+    </button>
+    <button class="nav-btn" data-tab="contacts" onclick="switchTab('contacts')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>الجهات</span>
+    </button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>السجل</span>
+    </button>
+    <button class="nav-btn" data-tab="codes" onclick="switchTab('codes')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+      <span>الأكواد</span>
+    </button>
+  </nav>
+
+  <!-- Add Contact Modal -->
+  <div id="contactModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>إضافة جهة اتصال</h3>
+      <div class="field">
+        <label>الاسم</label>
+        <div class="input-wrap"><input id="cName" type="text" placeholder="مثال: أحمد" /></div>
+      </div>
+      <div class="field">
+        <label>رقم الهاتف</label>
+        <div class="input-wrap"><input id="cPhone" class="ltr" type="tel" placeholder="059xxxxxxx" /></div>
+      </div>
+      <div class="field">
+        <label>ملاحظة (اختياري)</label>
+        <div class="input-wrap"><input id="cNote" type="text" placeholder="محفظة / حساب" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="saveContact()">حفظ</button>
+        <button class="btn-cancel" onclick="closeModal('contactModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Provider Modal -->
+  <div id="providerModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>إضافة محفظة أو بنك مخصص</h3>
+      <div class="field">
+        <label>الاسم</label>
+        <div class="input-wrap"><input id="pName" type="text" placeholder="مثال: محفظتي" /></div>
+      </div>
+      <div class="field">
+        <label>قالب الكود (يدعم {phone} و {amount} و {pin})</label>
+        <div class="input-wrap"><input id="pTemplate" class="ltr" type="text" placeholder="*123*{phone}*{amount}*{pin}#" /></div>
+      </div>
+      <div class="field">
+        <label>ملاحظة قصيرة</label>
+        <div class="input-wrap"><input id="pNote" type="text" placeholder="اختياري" /></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="saveCustomProvider()">إضافة</button>
+        <button class="btn-cancel" onclick="closeModal('providerModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DEFAULT_PROVIDERS = [
+      {
+        id: 'jawwalpay',
+        name: 'جوال باي',
+        sub: 'Jawwal Pay',
+        hint: 'لصديق: *110*1*الرقم*المبلغ# | لتاجر: *110*2*الرقم*المبلغ#',
+        modes: [
+          { id: 'p2p', label: 'لصديق', template: '*110*1*{phone}*{amount}#' },
+          { id: 'merchant', label: 'لتاجر', template: '*110*2*{phone}*{amount}#' },
+          { id: 'menu', label: 'القائمة *110#', template: '*110#' }
+        ]
+      },
+      {
+        id: 'palpay',
+        name: 'بال باي',
+        sub: 'PalPay',
+        hint: 'تحويل مباشر: *370*1*1*الرقم*المبلغ# أو القائمة *370#',
+        modes: [
+          { id: 'send', label: 'تحويل مباشر', template: '*370*1*1*{phone}*{amount}#' },
+          { id: 'menu', label: 'القائمة *370#', template: '*370#' }
+        ]
+      },
+      {
+        id: 'bop',
+        name: 'بنك فلسطين',
+        sub: 'iBURAQ • *267#',
+        hint: 'لخدمة USSD اطلب *267#، وللتحويل الفوري بين البنوك استخدم خدمة iBURAQ من تطبيق بنكي.',
+        modes: [{ id: 'ussd', label: 'القائمة *267#', template: '*267#' }]
+      },
+      {
+        id: 'pib',
+        name: 'الإسلامي الفلسطيني',
+        sub: 'IVR إسلامي توك',
+        hint: 'خدمة الرد الآلي (إسلامي توك) للاستعلام والعمليات الهاتفية عبر 1700220220.',
+        modes: [{ id: 'ivr', label: 'اتصال 1700220220', template: '1700220220' }]
+      }
+    ];
+
+    const STORAGE = {
+      contacts: 'qt_contacts_v1',
+      deviceContacts: 'qt_device_contacts_v1',
+      favorites: 'qt_favorite_phones_v1',
+      history: 'qt_history_v1',
+      customProviders: 'qt_custom_providers_v1',
+      pins: 'qt_pins_v1'
+    };
+
+    let state = {
+      providerId: 'jawwalpay',
+      modeId: 'p2p',
+      showPin: false,
+      contactFilter: 'all',
+      providers: [...DEFAULT_PROVIDERS, ...loadJSON(STORAGE.customProviders, [])],
+      manualContacts: loadJSON(STORAGE.contacts, []),
+      deviceContacts: loadJSON(STORAGE.deviceContacts, []),
+      favoritePhones: loadJSON(STORAGE.favorites, []),
+      history: loadJSON(STORAGE.history, []),
+      savedPins: loadJSON(STORAGE.pins, {})
+    };
+
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+    }
+    function saveJSON(key, val) {
+      localStorage.setItem(key, JSON.stringify(val));
+    }
+
+    function normalizePhone(num) {
+      return String(num || '').replace(/[\s\-()]/g, '');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    function getActiveProvider() {
+      return state.providers.find(p => p.id === state.providerId) || state.providers[0];
+    }
+    function getActiveMode() {
+      const p = getActiveProvider();
+      return p.modes.find(m => m.id === state.modeId) || p.modes[0];
+    }
+
+    function renderProviders() {
+      const grid = document.getElementById('providersGrid');
+      grid.innerHTML = state.providers.map(p => `
+        <button class="provider-btn ${p.id === state.providerId ? 'active' : ''}" onclick="selectProvider('${p.id}')">
+          <span class="p-name">${escapeHtml(p.name)}</span>
+          <span class="p-sub">${escapeHtml(p.sub || '')}</span>
+        </button>
+      `).join('');
+
+      const p = getActiveProvider();
+      document.getElementById('subModesRow').innerHTML = p.modes.map(m => `
+        <button class="pill ${m.id === state.modeId ? 'active' : ''}" onclick="selectMode('${m.id}')">${escapeHtml(m.label)}</button>
+      `).join('');
+      document.getElementById('providerHint').textContent = p.hint || '';
+    }
+
+    function selectProvider(id) {
+      state.providerId = id;
+      const p = getActiveProvider();
+      state.modeId = p.modes[0].id;
+      const saved = state.savedPins[id] || '';
+      document.getElementById('pinInput').value = saved;
+      document.getElementById('savePinLocal').checked = Boolean(saved);
+      renderProviders();
+      updateCodePreview();
+    }
+
+    function selectMode(id) {
+      state.modeId = id;
+      renderProviders();
+      updateCodePreview();
+    }
+
+    function buildDialString(maskPin) {
+      const mode = getActiveMode();
+      const phone = normalizePhone(document.getElementById('phoneInput').value);
+      const amount = (document.getElementById('amountInput').value || '').trim();
+      const includePin = document.getElementById('includePinToggle').checked;
+      const rawPin = (document.getElementById('pinInput').value || '').trim();
+      const pinVal = (includePin && rawPin) ? (maskPin ? '****' : rawPin) : '';
+
+      let code = mode.template;
+      if (code.includes('{phone}')) code = code.replace(/\{phone\}/g, phone || 'الرقم');
+      if (code.includes('{amount}')) code = code.replace(/\{amount\}/g, amount || 'المبلغ');
+      if (code.includes('{pin}')) {
+        code = code.replace(/\*?\{pin\}/g, pinVal ? '*' + pinVal : '');
+      } else if (pinVal && code.endsWith('#') && mode.template.includes('{')) {
+        code = code.slice(0, -1) + '*' + pinVal + '#';
+      }
+      return code;
+    }
+
+    function updateNetworkBadge() {
+      const val = (document.getElementById('phoneInput').value || '').replace(/\D/g, '');
+      const badge = document.getElementById('networkBadge');
+      if (val.startsWith('059') || val.startsWith('59') || val.startsWith('97059') || val.startsWith('97259')) {
+        badge.textContent = 'جوال';
+        badge.className = 'net-badge net-jawwal';
+      } else if (val.startsWith('056') || val.startsWith('56') || val.startsWith('97056') || val.startsWith('97256')) {
+        badge.textContent = 'أوريدو';
+        badge.className = 'net-badge net-ooredoo';
+      } else {
+        badge.className = 'net-badge';
+        badge.textContent = '';
+      }
+    }
+
+    function updateCodePreview() {
+      updateNetworkBadge();
+      document.getElementById('codePreview').textContent = buildDialString(!state.showPin);
+      document.getElementById('callNowBtn').href = 'tel:' + buildDialString(false).replace(/#/g, '%23');
+    }
+
+    function setAmount(n) { document.getElementById('amountInput').value = n; updateCodePreview(); }
+    function clearField(id) { document.getElementById(id).value = ''; updateCodePreview(); }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم النسخ: ' + text)).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم النسخ');
+    }
+    function copyCode() { copyText(buildDialString(false)); }
+
+    function shareWhatsApp() {
+      const p = getActiveProvider();
+      const phone = document.getElementById('phoneInput').value || '-';
+      const amount = document.getElementById('amountInput').value || '-';
+      const curr = document.getElementById('currencySelect').value;
+      window.open('https://wa.me/?text=' + encodeURIComponent(`تحويل عبر ${p.name}\nإلى الرقم: ${phone}\nالمبلغ: ${amount} ${curr}`), '_blank');
+    }
+
+    function saveHistory() {
+      const p = getActiveProvider();
+      const mode = getActiveMode();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const amount = parseFloat(document.getElementById('amountInput').value) || 0;
+      const currency = document.getElementById('currencySelect').value;
+      state.history.unshift({
+        id: Date.now(),
+        providerId: p.id,
+        providerName: p.name,
+        modeId: mode.id,
+        modeLabel: mode.label,
+        phone: phone || '-',
+        amount,
+        currency,
+        date: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
+      });
+      saveJSON(STORAGE.history, state.history);
+      renderHistory();
+      showToast('تم الحفظ في السجل');
+    }
+
+    function onCallClick() {
+      const amount = parseFloat(document.getElementById('amountInput').value);
+      const phone = document.getElementById('phoneInput').value.trim();
+      if (phone || amount > 0) saveHistory();
+    }
+
+    function getAllContacts() {
+      const manual = state.manualContacts.map(c => ({ ...c, source: 'manual', normPhone: normalizePhone(c.phone) }));
+      const device = state.deviceContacts.map(c => ({ ...c, source: 'phone', normPhone: normalizePhone(c.phone) }));
+      return [...manual, ...device];
+    }
+
+    function isFavorite(normPhone) {
+      return state.favoritePhones.includes(normPhone);
+    }
+
+    function toggleFavorite(phone) {
+      const norm = normalizePhone(phone);
+      if (!norm) return;
+      if (isFavorite(norm)) {
+        state.favoritePhones = state.favoritePhones.filter(p => p !== norm);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        state.favoritePhones.unshift(norm);
+        showToast('تمت الإضافة للمفضلة ★');
+      }
+      saveJSON(STORAGE.favorites, state.favoritePhones);
+      renderContacts();
+      renderQuickFavStrip();
+    }
+
+    function setContactFilter(f) {
+      state.contactFilter = f;
+      document.querySelectorAll('#contactFilters .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === f);
+      });
+      renderContacts();
+    }
+
+    async function syncDeviceContacts() {
+      const contactsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
+      if (!contactsPlugin) {
+        showToast('إضافة جهات الاتصال غير متوفرة في هذا البناء');
+        return;
+      }
+      try {
+        let perm = await contactsPlugin.checkPermissions();
+        if (perm.contacts !== 'granted') {
+          perm = await contactsPlugin.requestPermissions();
+        }
+        if (perm.contacts !== 'granted') {
+          showToast('يرجى السماح بالوصول إلى جهات الاتصال من إعدادات التطبيق');
+          return;
+        }
+        showToast('جاري جلب الأسماء والأرقام...');
+        const res = await contactsPlugin.getContacts({
+          projection: { name: true, phones: true }
+        });
+        const list = [];
+        const seen = new Set();
+        (res.contacts || []).forEach((c, idx) => {
+          const displayName = (c.name && c.name.display) ? c.name.display.trim() : 'بدون اسم';
+          (c.phones || []).forEach((ph, pIdx) => {
+            const clean = normalizePhone(ph.number);
+            if (!clean || seen.has(clean)) return;
+            seen.add(clean);
+            list.push({
+              id: `dev_${c.contactId || idx}_${pIdx}`,
+              name: displayName,
+              phone: clean,
+              note: ph.label || 'الهاتف'
+            });
+          });
+        });
+        list.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+        state.deviceContacts = list;
+        saveJSON(STORAGE.deviceContacts, list);
+        renderContacts();
+        renderQuickFavStrip();
+        showToast(`تم جلب ${list.length} رقم من الهاتف`);
+      } catch (e) {
+        const msg = (e && (e.message || e.errorMessage)) ? (e.message || e.errorMessage) : String(e);
+        alert('سبب الخطأ: ' + msg);
+      }
+    }
+
+    function renderQuickFavStrip() {
+      const strip = document.getElementById('quickFavStrip');
+      const favs = getAllContacts().filter(c => isFavorite(c.normPhone));
+      if (!favs.length) {
+        strip.style.display = 'none';
+        return;
+      }
+      strip.style.display = 'flex';
+      strip.innerHTML = favs.slice(0, 12).map(c => `
+        <button class="fav-chip" onclick="useContact('${escapeHtml(c.phone)}')">★ ${escapeHtml(c.name)}</button>
+      `).join('');
+    }
+
+    function renderContactItem(c) {
+      const fav = isFavorite(c.normPhone);
+      const srcTag = c.source === 'phone' ? 'الهاتف' : 'يدوي';
+      const safePhone =
