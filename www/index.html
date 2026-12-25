@@ -18,19 +18,14 @@
       --green-dark: #059669;
       --green-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.14);
-      --blue: #3b82f6;
-      --blue-soft: rgba(59, 130, 246, 0.14);
       --radius: 16px;
       --radius-sm: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -42,16 +37,8 @@
       overflow-x: hidden;
     }
 
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    button, input, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    button, input, select { font-family: inherit; color: inherit; }
 
     .app {
       max-width: 480px;
@@ -60,7 +47,6 @@
       min-height: 100vh;
     }
 
-    /* Header */
     .header {
       display: flex;
       align-items: center;
@@ -68,11 +54,7 @@
       padding: 6px 2px 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .brand-icon {
       width: 42px;
@@ -86,18 +68,8 @@
       color: var(--green);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 
     .badge-safe {
       background: var(--surface-2);
@@ -109,7 +81,6 @@
       border-radius: 999px;
     }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -122,6 +93,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
       font-size: 13px;
       font-weight: 700;
@@ -138,12 +110,8 @@
       padding: 4px 6px;
       border-radius: 8px;
     }
+    .btn-link:active { background: var(--green-soft); }
 
-    .btn-link:active {
-      background: var(--green-soft);
-    }
-
-    /* Provider Grid */
     .providers-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -157,35 +125,12 @@
       padding: 11px 10px;
       text-align: right;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
     }
+    .provider-btn.active { border-color: var(--green); background: var(--green-soft); }
+    .provider-btn .p-name { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .provider-btn .p-sub { display: block; font-size: 11px; color: var(--muted); direction: ltr; text-align: right; }
+    .provider-btn.active .p-sub { color: #6ee7b7; }
 
-    .provider-btn.active {
-      border-color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .provider-btn .p-name {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .provider-btn .p-sub {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      direction: ltr;
-      text-align: right;
-    }
-
-    .provider-btn.active .p-sub {
-      color: #6ee7b7;
-    }
-
-    /* Sub-mode Pills */
     .pills-row {
       display: flex;
       flex-wrap: wrap;
@@ -203,23 +148,20 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .pill.active {
       background: var(--green);
       border-color: var(--green);
       color: #042116;
       font-weight: 800;
     }
-
-    /* Inputs */
-    .field {
-      margin-bottom: 11px;
+    .pill.fav-pill.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #241602;
     }
 
-    .field:last-child {
-      margin-bottom: 0;
-    }
-
+    .field { margin-bottom: 11px; }
+    .field:last-child { margin-bottom: 0; }
     .field label {
       display: flex;
       align-items: center;
@@ -237,12 +179,8 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 0 10px;
-      transition: border-color 0.15s;
     }
-
-    .input-wrap:focus-within {
-      border-color: var(--green);
-    }
+    .input-wrap:focus-within { border-color: var(--green); }
 
     .input-wrap input, .input-wrap select {
       width: 100%;
@@ -254,12 +192,7 @@
       font-weight: 600;
       color: var(--text);
     }
-
-    .input-wrap input.ltr {
-      direction: ltr;
-      text-align: left;
-    }
-
+    .input-wrap input.ltr { direction: ltr; text-align: left; }
     .input-wrap select {
       width: auto;
       padding-left: 8px;
@@ -280,11 +213,7 @@
       justify-content: center;
       border-radius: 8px;
     }
-
-    .icon-btn:active {
-      background: var(--surface-3);
-      color: var(--text);
-    }
+    .icon-btn:active { background: var(--surface-3); color: var(--text); }
 
     .net-badge {
       font-size: 11px;
@@ -293,18 +222,8 @@
       border-radius: 999px;
       display: none;
     }
-
-    .net-jawwal {
-      display: inline-block;
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .net-ooredoo {
-      display: inline-block;
-      background: var(--red-soft);
-      color: #f87171;
-    }
+    .net-jawwal { display: inline-block; background: var(--green-soft); color: var(--green); }
+    .net-ooredoo { display: inline-block; background: var(--red-soft); color: #f87171; }
 
     .quick-amounts {
       display: grid;
@@ -323,43 +242,24 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .amt-chip:active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
 
-    .amt-chip:active {
-      background: var(--green-soft);
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    /* PIN Section */
     .pin-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
     }
-
     .pin-title {
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 13px;
       font-weight: 700;
-      color: var(--text);
     }
 
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 44px;
-      height: 24px;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
     .slider {
       position: absolute;
       cursor: pointer;
@@ -369,7 +269,6 @@
       border-radius: 999px;
       transition: 0.2s;
     }
-
     .slider:before {
       position: absolute;
       content: "";
@@ -381,16 +280,8 @@
       border-radius: 50%;
       transition: 0.2s;
     }
-
-    .switch input:checked + .slider {
-      background: var(--green);
-      border-color: var(--green);
-    }
-
-    .switch input:checked + .slider:before {
-      transform: translateX(20px);
-      background: #042116;
-    }
+    .switch input:checked + .slider { background: var(--green); border-color: var(--green); }
+    .switch input:checked + .slider:before { transform: translateX(20px); background: #042116; }
 
     .checkbox-row {
       display: flex;
@@ -401,12 +292,7 @@
       color: var(--muted);
       cursor: pointer;
     }
-
-    .checkbox-row input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--green);
-    }
+    .checkbox-row input { width: 16px; height: 16px; accent-color: var(--green); }
 
     .privacy-note {
       margin-top: 8px;
@@ -419,7 +305,6 @@
       line-height: 1.5;
     }
 
-    /* Code Preview */
     .preview-box {
       background: #0a0d11;
       border: 1px solid var(--border);
@@ -442,20 +327,9 @@
       word-break: break-all;
     }
 
-    .preview-hint {
-      font-size: 11px;
-      color: var(--muted);
-      margin: -6px 0 12px;
-      line-height: 1.5;
-    }
+    .preview-hint { font-size: 11px; color: var(--muted); margin: -6px 0 12px; line-height: 1.5; }
 
-    /* Giant Call Button */
-    .call-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 8px 0 14px;
-    }
+    .call-wrap { display: flex; flex-direction: column; align-items: center; margin: 8px 0 14px; }
 
     .btn-call-giant {
       width: 100%;
@@ -473,25 +347,27 @@
       cursor: pointer;
       box-shadow: 0 10px 28px rgba(16, 185, 129, 0.35);
       text-decoration: none;
-      transition: transform 0.1s;
     }
+    .btn-call-giant:active { transform: scale(0.97); }
 
-    .btn-call-giant:active {
-      transform: scale(0.97);
-    }
-
-    /* Secondary Actions */
     .actions-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
+    .contacts-toolbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .btn-sec {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 6px;
+      padding: 10px 8px;
       border-radius: var(--radius-sm);
       font-size: 12px;
       font-weight: 700;
@@ -501,36 +377,35 @@
       justify-content: center;
       gap: 5px;
     }
-
-    .btn-sec:active {
-      background: var(--surface-3);
+    .btn-sec.green {
+      background: var(--green-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--green);
     }
+    .btn-sec:active { background: var(--surface-3); }
 
-    /* Lists (Contacts, History, Codes) */
     .list-item {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 11px 12px;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
+    .item-info { min-width: 0; flex: 1; }
     .item-info h4 {
       margin: 0 0 3px;
       font-size: 14px;
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-
-    .item-info p {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
+    .item-info p { margin: 0; font-size: 12px; color: var(--muted); }
     .item-info .mono {
       direction: ltr;
       display: inline-block;
@@ -540,10 +415,37 @@
       margin-top: 2px;
     }
 
-    .item-actions {
+    .tag-src {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 5px;
+      background: var(--surface-3);
+      color: var(--muted);
+    }
+
+    .item-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn-star {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-star.active {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber);
     }
 
     .btn-sm {
@@ -557,18 +459,8 @@
       cursor: pointer;
       text-decoration: none;
     }
-
-    .btn-sm.green {
-      background: var(--green-soft);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: var(--green);
-    }
-
-    .btn-sm.red {
-      background: var(--red-soft);
-      border-color: rgba(239, 68, 68, 0.3);
-      color: #f87171;
-    }
+    .btn-sm.green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
+    .btn-sm.red { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.3); color: #f87171; }
 
     .stats-grid {
       display: grid;
@@ -576,7 +468,6 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -584,37 +475,14 @@
       padding: 10px 8px;
       text-align: center;
     }
+    .stat-box .val { display: block; font-size: 15px; font-weight: 800; color: var(--green); margin-bottom: 2px; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); }
 
-    .stat-box .val {
-      display: block;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--green);
-      margin-bottom: 2px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 20px 12px; font-size: 13px; line-height: 1.6; }
 
-    .stat-box .lbl {
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 12px;
-      font-size: 13px;
-    }
-
-    /* Tabs */
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -644,13 +512,8 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .nav-btn.active { color: var(--green); background: var(--green-soft); }
 
-    .nav-btn.active {
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -661,10 +524,7 @@
       padding: 16px;
       z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       background: var(--surface);
@@ -674,17 +534,8 @@
       width: 100%;
       max-width: 420px;
     }
-
-    .modal h3 {
-      margin: 0 0 12px;
-      font-size: 16px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .modal h3 { margin: 0 0 12px; font-size: 16px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; }
 
     .btn-primary {
       flex: 1;
@@ -697,7 +548,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-
     .btn-cancel {
       flex: 1;
       background: var(--surface-3);
@@ -710,7 +560,6 @@
       cursor: pointer;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       top: 16px;
@@ -729,20 +578,31 @@
       z-index: 200;
       white-space: nowrap;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .fav-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
     }
-
-    .hidden {
-      display: none !important;
+    .fav-chip {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
     <header class="header">
       <div class="brand">
         <div class="brand-icon">
@@ -760,7 +620,6 @@
 
     <!-- Tab 1: Transfer -->
     <main id="tab-transfer" class="tab-panel active">
-      <!-- Providers -->
       <section class="card">
         <div class="section-title">
           <span>اختر المحفظة أو البنك:</span>
@@ -770,8 +629,9 @@
         <div id="subModesRow" class="pills-row"></div>
       </section>
 
-      <!-- Phone & Amount -->
       <section class="card">
+        <div id="quickFavStrip" class="fav-strip" style="display:none;"></div>
+
         <div class="field">
           <label>
             <span>رقم المستلم</span>
@@ -779,6 +639,9 @@
           </label>
           <div class="input-wrap">
             <input id="phoneInput" class="ltr" type="tel" inputmode="numeric" placeholder="059xxxxxxx" />
+            <button class="icon-btn" title="اختيار من الجهات" onclick="switchTab('contacts')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </button>
             <button class="icon-btn" title="مسح" onclick="clearField('phoneInput')">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
@@ -786,9 +649,7 @@
         </div>
 
         <div class="field">
-          <label>
-            <span>المبلغ والعملة</span>
-          </label>
+          <label><span>المبلغ والعملة</span></label>
           <div class="input-wrap">
             <input id="amountInput" class="ltr" type="number" inputmode="decimal" step="any" placeholder="0" />
             <select id="currencySelect">
@@ -807,7 +668,6 @@
         </div>
       </section>
 
-      <!-- PIN Section -->
       <section class="card">
         <div class="pin-header">
           <div class="pin-title">
@@ -839,7 +699,6 @@
         </div>
       </section>
 
-      <!-- Preview + Giant Call Button -->
       <section class="card">
         <div class="preview-box">
           <span id="codePreview" class="preview-code">*110#</span>
@@ -879,12 +738,31 @@
     <section id="tab-contacts" class="tab-panel">
       <div class="card">
         <div class="section-title">
-          <span>جهات الاتصال المفضلة</span>
-          <button class="btn-link" onclick="openContactModal()">+ إضافة جهة</button>
+          <span>جهات الاتصال والمفضلة</span>
+          <span id="contactsCount" style="font-size:11px; color:var(--green);"></span>
         </div>
-        <div class="input-wrap" style="margin-bottom: 12px;">
+
+        <div class="contacts-toolbar">
+          <button class="btn-sec green" onclick="syncDeviceContacts()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>جلب من الهاتف</span>
+          </button>
+          <button class="btn-sec" onclick="openContactModal()">
+            <span>+ إضافة رقم يدوياً</span>
+          </button>
+        </div>
+
+        <div class="input-wrap" style="margin-bottom: 10px;">
           <input id="contactSearch" type="text" placeholder="ابحث بالاسم أو الرقم..." oninput="renderContacts()" />
         </div>
+
+        <div class="pills-row" style="margin-top:0; margin-bottom:12px;" id="contactFilters">
+          <button class="pill active" data-filter="all" onclick="setContactFilter('all')">الكل</button>
+          <button class="pill fav-pill" data-filter="favorites" onclick="setContactFilter('favorites')">المفضلة ★</button>
+          <button class="pill" data-filter="phone" onclick="setContactFilter('phone')">الهاتف</button>
+          <button class="pill" data-filter="manual" onclick="setContactFilter('manual')">مضافة يدوياً</button>
+        </div>
+
         <div id="contactsList"></div>
       </div>
     </section>
@@ -904,9 +782,7 @@
     <!-- Tab 4: Codes Directory -->
     <section id="tab-codes" class="tab-panel">
       <div class="card">
-        <div class="section-title">
-          <span>دليل أكواد USSD والأرقام السريعة</span>
-        </div>
+        <div class="section-title"><span>دليل أكواد USSD والأرقام السريعة</span></div>
         <div id="codesDirectory"></div>
       </div>
     </section>
@@ -1008,23 +884,21 @@
         name: 'بنك فلسطين',
         sub: 'iBURAQ • *267#',
         hint: 'لخدمة USSD اطلب *267#، وللتحويل الفوري بين البنوك استخدم خدمة iBURAQ من تطبيق بنكي.',
-        modes: [
-          { id: 'ussd', label: 'القائمة *267#', template: '*267#' }
-        ]
+        modes: [{ id: 'ussd', label: 'القائمة *267#', template: '*267#' }]
       },
       {
         id: 'pib',
         name: 'الإسلامي الفلسطيني',
         sub: 'IVR إسلامي توك',
         hint: 'خدمة الرد الآلي (إسلامي توك) للاستعلام والعمليات الهاتفية عبر 1700220220.',
-        modes: [
-          { id: 'ivr', label: 'اتصال 1700220220', template: '1700220220' }
-        ]
+        modes: [{ id: 'ivr', label: 'اتصال 1700220220', template: '1700220220' }]
       }
     ];
 
     const STORAGE = {
       contacts: 'qt_contacts_v1',
+      deviceContacts: 'qt_device_contacts_v1',
+      favorites: 'qt_favorite_phones_v1',
       history: 'qt_history_v1',
       customProviders: 'qt_custom_providers_v1',
       pins: 'qt_pins_v1'
@@ -1034,8 +908,11 @@
       providerId: 'jawwalpay',
       modeId: 'p2p',
       showPin: false,
+      contactFilter: 'all',
       providers: [...DEFAULT_PROVIDERS, ...loadJSON(STORAGE.customProviders, [])],
-      contacts: loadJSON(STORAGE.contacts, []),
+      manualContacts: loadJSON(STORAGE.contacts, []),
+      deviceContacts: loadJSON(STORAGE.deviceContacts, []),
+      favoritePhones: loadJSON(STORAGE.favorites, []),
       history: loadJSON(STORAGE.history, []),
       savedPins: loadJSON(STORAGE.pins, {})
     };
@@ -1047,17 +924,20 @@
       localStorage.setItem(key, JSON.stringify(val));
     }
 
+    function normalizePhone(num) {
+      return String(num || '').replace(/[\s\-()]/g, '');
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2100);
+      setTimeout(() => t.classList.remove('show'), 2300);
     }
 
     function getActiveProvider() {
       return state.providers.find(p => p.id === state.providerId) || state.providers[0];
     }
-
     function getActiveMode() {
       const p = getActiveProvider();
       return p.modes.find(m => m.id === state.modeId) || p.modes[0];
@@ -1073,11 +953,9 @@
       `).join('');
 
       const p = getActiveProvider();
-      const subRow = document.getElementById('subModesRow');
-      subRow.innerHTML = p.modes.map(m => `
+      document.getElementById('subModesRow').innerHTML = p.modes.map(m => `
         <button class="pill ${m.id === state.modeId ? 'active' : ''}" onclick="selectMode('${m.id}')">${escapeHtml(m.label)}</button>
       `).join('');
-
       document.getElementById('providerHint').textContent = p.hint || '';
     }
 
@@ -1085,12 +963,9 @@
       state.providerId = id;
       const p = getActiveProvider();
       state.modeId = p.modes[0].id;
-
-      // Load saved PIN for this provider
       const saved = state.savedPins[id] || '';
       document.getElementById('pinInput').value = saved;
       document.getElementById('savePinLocal').checked = Boolean(saved);
-
       renderProviders();
       updateCodePreview();
     }
@@ -1103,24 +978,20 @@
 
     function buildDialString(maskPin) {
       const mode = getActiveMode();
-      const phone = (document.getElementById('phoneInput').value || '').replace(/\s+/g, '');
+      const phone = normalizePhone(document.getElementById('phoneInput').value);
       const amount = (document.getElementById('amountInput').value || '').trim();
       const includePin = document.getElementById('includePinToggle').checked;
       const rawPin = (document.getElementById('pinInput').value || '').trim();
       const pinVal = (includePin && rawPin) ? (maskPin ? '****' : rawPin) : '';
 
       let code = mode.template;
-
-      // Replace placeholders
       if (code.includes('{phone}')) code = code.replace(/\{phone\}/g, phone || 'الرقم');
       if (code.includes('{amount}')) code = code.replace(/\{amount\}/g, amount || 'المبلغ');
-
       if (code.includes('{pin}')) {
         code = code.replace(/\*?\{pin\}/g, pinVal ? '*' + pinVal : '');
       } else if (pinVal && code.endsWith('#') && mode.template.includes('{')) {
         code = code.slice(0, -1) + '*' + pinVal + '#';
       }
-
       return code;
     }
 
@@ -1141,31 +1012,18 @@
 
     function updateCodePreview() {
       updateNetworkBadge();
-      const previewText = buildDialString(!state.showPin);
-      const realCode = buildDialString(false);
-      document.getElementById('codePreview').textContent = previewText;
-      const encoded = realCode.replace(/#/g, '%23');
-      document.getElementById('callNowBtn').href = 'tel:' + encoded;
+      document.getElementById('codePreview').textContent = buildDialString(!state.showPin);
+      document.getElementById('callNowBtn').href = 'tel:' + buildDialString(false).replace(/#/g, '%23');
     }
 
-    function setAmount(n) {
-      document.getElementById('amountInput').value = n;
-      updateCodePreview();
-    }
-
-    function clearField(id) {
-      document.getElementById(id).value = '';
-      updateCodePreview();
-    }
+    function setAmount(n) { document.getElementById('amountInput').value = n; updateCodePreview(); }
+    function clearField(id) { document.getElementById(id).value = ''; updateCodePreview(); }
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showToast('تم النسخ: ' + text)).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
+      } else fallbackCopy(text);
     }
-
     function fallbackCopy(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -1175,18 +1033,14 @@
       document.body.removeChild(ta);
       showToast('تم النسخ');
     }
-
-    function copyCode() {
-      copyText(buildDialString(false));
-    }
+    function copyCode() { copyText(buildDialString(false)); }
 
     function shareWhatsApp() {
       const p = getActiveProvider();
       const phone = document.getElementById('phoneInput').value || '-';
       const amount = document.getElementById('amountInput').value || '-';
       const curr = document.getElementById('currencySelect').value;
-      const msg = `تحويل عبر ${p.name}\nإلى الرقم: ${phone}\nالمبلغ: ${amount} ${curr}`;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(`تحويل عبر ${p.name}\nإلى الرقم: ${phone}\nالمبلغ: ${amount} ${curr}`), '_blank');
     }
 
     function saveHistory() {
@@ -1195,7 +1049,7 @@
       const phone = document.getElementById('phoneInput').value.trim();
       const amount = parseFloat(document.getElementById('amountInput').value) || 0;
       const currency = document.getElementById('currencySelect').value;
-      const entry = {
+      state.history.unshift({
         id: Date.now(),
         providerId: p.id,
         providerName: p.name,
@@ -1205,8 +1059,7 @@
         amount,
         currency,
         date: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
-      };
-      state.history.unshift(entry);
+      });
       saveJSON(STORAGE.history, state.history);
       renderHistory();
       showToast('تم الحفظ في السجل');
@@ -1218,49 +1071,165 @@
       if (phone || amount > 0) saveHistory();
     }
 
-    // Contacts
-    function renderContacts() {
-      const q = (document.getElementById('contactSearch').value || '').trim().toLowerCase();
-      const list = state.contacts.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
-      const el = document.getElementById('contactsList');
-      if (!list.length) {
-        el.innerHTML = '<div class="empty">لا توجد جهات اتصال محفوظة بعد.</div>';
+    // Contacts + Device Sync + Favorites
+    function getAllContacts() {
+      const manual = state.manualContacts.map(c => ({ ...c, source: 'manual', normPhone: normalizePhone(c.phone) }));
+      const device = state.deviceContacts.map(c => ({ ...c, source: 'phone', normPhone: normalizePhone(c.phone) }));
+      return [...manual, ...device];
+    }
+
+    function isFavorite(normPhone) {
+      return state.favoritePhones.includes(normPhone);
+    }
+
+    function toggleFavorite(phone) {
+      const norm = normalizePhone(phone);
+      if (!norm) return;
+      if (isFavorite(norm)) {
+        state.favoritePhones = state.favoritePhones.filter(p => p !== norm);
+        showToast('تمت الإزالة من المفضلة');
+      } else {
+        state.favoritePhones.unshift(norm);
+        showToast('تمت الإضافة للمفضلة ★');
+      }
+      saveJSON(STORAGE.favorites, state.favoritePhones);
+      renderContacts();
+      renderQuickFavStrip();
+    }
+
+    function setContactFilter(f) {
+      state.contactFilter = f;
+      document.querySelectorAll('#contactFilters .pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === f);
+      });
+      renderContacts();
+    }
+
+    async function syncDeviceContacts() {
+      const contactsPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Contacts;
+      if (!contactsPlugin) {
+        showToast('ميزة جهات الهاتف تعمل داخل تطبيق الأندرويد (APK)');
         return;
       }
-      el.innerHTML = list.map(c => `
-        <div class="list-item">
-          <div class="item-info">
-            <h4>${escapeHtml(c.name)}</h4>
-            <p class="mono">${escapeHtml(c.phone)}</p>
-            ${c.note ? `<p>${escapeHtml(c.note)}</p>` : ''}
-          </div>
-          <div class="item-actions">
-            <button class="btn-sm green" onclick="useContact('${escapeHtml(c.phone)}')">تحويل</button>
-            <button class="btn-sm red" onclick="deleteContact(${c.id})">حذف</button>
-          </div>
-        </div>
+      try {
+        const perm = await contactsPlugin.requestPermissions();
+        if (perm.contacts !== 'granted') {
+          showToast('يرجى السماح بالوصول إلى جهات الاتصال');
+          return;
+        }
+        showToast('جاري جلب الأسماء والأرقام...');
+        const res = await contactsPlugin.getContacts({
+          projection: { name: true, phones: true }
+        });
+        const list = [];
+        const seen = new Set();
+        (res.contacts || []).forEach((c, idx) => {
+          const displayName = (c.name && c.name.display) ? c.name.display.trim() : 'بدون اسم';
+          (c.phones || []).forEach((ph, pIdx) => {
+            const clean = normalizePhone(ph.number);
+            if (!clean || seen.has(clean)) return;
+            seen.add(clean);
+            list.push({
+              id: `dev_${c.contactId || idx}_${pIdx}`,
+              name: displayName,
+              phone: clean,
+              note: ph.label || 'الهاتف'
+            });
+          });
+        });
+        list.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+        state.deviceContacts = list;
+        saveJSON(STORAGE.deviceContacts, list);
+        renderContacts();
+        renderQuickFavStrip();
+        showToast(`تم جلب ${list.length} رقم من الهاتف`);
+      } catch (e) {
+        showToast('تعذر قراءة جهات الاتصال');
+      }
+    }
+
+    function renderQuickFavStrip() {
+      const strip = document.getElementById('quickFavStrip');
+      const favs = getAllContacts().filter(c => isFavorite(c.normPhone));
+      if (!favs.length) {
+        strip.style.display = 'none';
+        return;
+      }
+      strip.style.display = 'flex';
+      strip.innerHTML = favs.slice(0, 12).map(c => `
+        <button class="fav-chip" onclick="useContact('${escapeHtml(c.phone)}')">★ ${escapeHtml(c.name)}</button>
       `).join('');
     }
 
-    function openContactModal() {
-      document.getElementById('contactModal').classList.add('open');
+    function renderContacts() {
+      const q = (document.getElementById('contactSearch').value || '').trim().toLowerCase();
+      const all = getAllContacts();
+      document.getElementById('contactsCount').textContent = all.length ? `${all.length} رقم` : '';
+
+      let list = all.filter(c => {
+        const matchesQuery = !q || c.name.toLowerCase().includes(q) || c.phone.includes(q) || c.normPhone.includes(q);
+        if (!matchesQuery) return false;
+        if (state.contactFilter === 'favorites') return isFavorite(c.normPhone);
+        if (state.contactFilter === 'phone') return c.source === 'phone';
+        if (state.contactFilter === 'manual') return c.source === 'manual';
+        return true;
+      });
+
+      // Put favorites first in "all" view
+      if (state.contactFilter === 'all') {
+        list.sort((a, b) => Number(isFavorite(b.normPhone)) - Number(isFavorite(a.normPhone)));
+      }
+
+      const el = document.getElementById('contactsList');
+      if (!list.length) {
+        if (state.contactFilter === 'favorites') {
+          el.innerHTML = '<div class="empty">لا توجد جهات في المفضلة بعد.<br>اضغط على زر النجمة ☆ بجانب أي رقم لإضافته هنا.</div>';
+        } else if (!all.length) {
+          el.innerHTML = '<div class="empty">اضغط زر <b>جلب من الهاتف</b> بالأعلى لعرض أرقام جهازك هنا.</div>';
+        } else {
+          el.innerHTML = '<div class="empty">لا توجد نتائج مطابقة للبحث.</div>';
+        }
+        return;
+      }
+
+      // Limit render count for very large phonebooks to keep UI snappy
+      const visible = list.slice(0, 150);
+      el.innerHTML = visible.map(c => {
+        const fav = isFavorite(c.normPhone);
+        const srcTag = c.source === 'phone' ? 'الهاتف' : 'يدوي';
+        const safePhone = escapeHtml(c.phone);
+        return `
+          <div class="list-item">
+            <button class="btn-star ${fav ? 'active' : ''}" title="مفضلة" onclick="toggleFavorite('${safePhone}')">${fav ? '★' : '☆'}</button>
+            <div class="item-info">
+              <h4>${escapeHtml(c.name)} <span class="tag-src">${srcTag}</span></h4>
+              <p class="mono">${safePhone}</p>
+            </div>
+            <div class="item-actions">
+              <button class="btn-sm green" onclick="useContact('${safePhone}')">تحويل</button>
+              ${c.source === 'manual' ? `<button class="btn-sm red" onclick="deleteContact(${c.id})">حذف</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('') + (list.length > 150 ? `<div class="empty">يتم عرض أول 150 نتيجة من ${list.length} — استخدم البحث للتصفية.</div>` : '');
     }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+
+    function openContactModal() { document.getElementById('contactModal').classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function saveContact() {
       const name = document.getElementById('cName').value.trim();
-      const phone = document.getElementById('cPhone').value.trim();
+      const phone = normalizePhone(document.getElementById('cPhone').value);
       const note = document.getElementById('cNote').value.trim();
       if (!name || !phone) { showToast('أدخل الاسم والرقم'); return; }
-      state.contacts.unshift({ id: Date.now(), name, phone, note });
-      saveJSON(STORAGE.contacts, state.contacts);
+      state.manualContacts.unshift({ id: Date.now(), name, phone, note });
+      saveJSON(STORAGE.contacts, state.manualContacts);
       document.getElementById('cName').value = '';
       document.getElementById('cPhone').value = '';
       document.getElementById('cNote').value = '';
       closeModal('contactModal');
       renderContacts();
+      renderQuickFavStrip();
       showToast('تم حفظ الجهة');
     }
 
@@ -1271,15 +1240,14 @@
     }
 
     function deleteContact(id) {
-      state.contacts = state.contacts.filter(c => c.id !== id);
-      saveJSON(STORAGE.contacts, state.contacts);
+      state.manualContacts = state.manualContacts.filter(c => c.id !== id);
+      saveJSON(STORAGE.contacts, state.manualContacts);
       renderContacts();
+      renderQuickFavStrip();
     }
 
     // Custom Provider
-    function openProviderModal() {
-      document.getElementById('providerModal').classList.add('open');
-    }
+    function openProviderModal() { document.getElementById('providerModal').classList.add('open'); }
     function saveCustomProvider() {
       const name = document.getElementById('pName').value.trim();
       const template = document.getElementById('pTemplate').value.trim();
@@ -1317,12 +1285,8 @@
         <div class="stat-box"><span class="val">${totals.USD.toFixed(0)} $</span><span class="lbl">إجمالي دولار</span></div>
         <div class="stat-box"><span class="val">${totals.JOD.toFixed(0)} د.أ</span><span class="lbl">إجمالي دينار</span></div>
       `;
-
       const el = document.getElementById('historyList');
-      if (!state.history.length) {
-        el.innerHTML = '<div class="empty">السجل فارغ حالياً.</div>';
-        return;
-      }
+      if (!state.history.length) { el.innerHTML = '<div class="empty">السجل فارغ حالياً.</div>'; return; }
       el.innerHTML = state.history.map(h => `
         <div class="list-item">
           <div class="item-info">
@@ -1387,7 +1351,6 @@
       }).join('');
     }
 
-    // Tabs
     function switchTab(name) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
@@ -1411,11 +1374,8 @@
       updateCodePreview();
     });
     document.getElementById('savePinLocal').addEventListener('change', (e) => {
-      if (e.target.checked) {
-        state.savedPins[state.providerId] = document.getElementById('pinInput').value;
-      } else {
-        delete state.savedPins[state.providerId];
-      }
+      if (e.target.checked) state.savedPins[state.providerId] = document.getElementById('pinInput').value;
+      else delete state.savedPins[state.providerId];
       saveJSON(STORAGE.pins, state.savedPins);
     });
     document.getElementById('togglePinEye').addEventListener('click', () => {
@@ -1427,6 +1387,7 @@
     // Init
     selectProvider('jawwalpay');
     renderContacts();
+    renderQuickFavStrip();
     renderHistory();
     renderCodesDirectory();
   </script>
